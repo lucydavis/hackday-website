@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI for Breakfast: five AI stories that matter, in three minutes</title>
+  <meta name="description" content="A free 3-minute daily AI briefing: the five AI developments worth your attention, in plain English, with what to do about each one.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #F8F7F4;
+      --surface: #FFFFFF;
+      --ink: #121212;
+      --slate: #595959;
+      --crimson: #E3120B;
+      --crimson-dark: #B30E08;
+      --rule: #E2DFD9;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 400 17px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 3px;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .eyebrow {
+      font: 600 12px/1.4 var(--sans);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin: 0 0 12px;
+    }
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+    }
+    h2 { font-size: clamp(30px, 4.5vw, 44px); margin-bottom: 16px; }
+    h3 { font-size: 22px; line-height: 1.25; margin-bottom: 8px; }
+    section { padding: 88px 0; border-top: 1px solid var(--rule); }
+    .lede {
+      font-size: clamp(18px, 2.2vw, 21px);
+      color: var(--slate);
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font: 600 15px/1 var(--sans);
+      text-decoration: none;
+      transition: background 200ms ease-out, color 200ms ease-out, transform 200ms ease-out;
+    }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-primary:hover { background: var(--crimson-dark); transform: translateY(-1px); }
+    .btn-ghost { border: 1px solid var(--ink); color: var(--ink); }
+    .btn-ghost:hover { background: var(--ink); color: var(--canvas); }
+
+    /* Top bar */
+    .topbar { border-top: 4px solid var(--crimson); }
+    .topbar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+    }
+    .wordmark {
+      font: 600 22px/1 var(--serif);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .topbar nav a {
+      font: 500 14px/1 var(--sans);
+      text-decoration: none;
+      color: var(--slate);
+      margin-left: 24px;
+    }
+    .topbar nav a:hover { color: var(--ink); }
+    .topbar nav .nav-cta { color: var(--crimson); font-weight: 600; }
+
+    /* Hero */
+    .hero { padding: 72px 0 96px; border-top: 0; }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(52px, 8vw, 92px);
+      line-height: 0.98;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: italic; font-weight: 500; color: var(--crimson); }
+    .hero .tagline {
+      font: italic 500 clamp(22px, 2.8vw, 28px)/1.3 var(--serif);
+      margin: 0 0 20px;
+    }
+    .hero .lede { margin-bottom: 32px; }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+      font: 500 14px/1.4 var(--sans);
+      color: var(--slate);
+    }
+    .hero .facts li::before { content: "✓"; color: var(--crimson); font-weight: 700; margin-right: 6px; }
+
+    /* Product preview card */
+    .preview {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 26px 26px 18px;
+      box-shadow: 0 24px 60px -30px rgba(18, 18, 18, 0.25);
+    }
+    .preview-head {
+      border-top: 4px solid var(--crimson);
+      margin: -26px -26px 18px;
+      padding: 18px 26px 0;
+      border-radius: 14px 14px 0 0;
+    }
+    .preview-title { font: 600 26px/1 var(--serif); letter-spacing: -0.02em; margin: 0 0 6px; }
+    .preview-date {
+      font: 600 11px/1 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin: 0;
+    }
+    .switch {
+      --i: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 3px;
+      margin: 0 0 14px;
+      background: var(--canvas);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+    }
+    .switch-pill {
+      position: absolute;
+      top: 3px; bottom: 3px; left: 3px;
+      width: calc((100% - 6px) / 3);
+      background: var(--crimson);
+      border-radius: 999px;
+      transform: translateX(calc(100% * var(--i)));
+      transition: transform 200ms ease-out;
+    }
+    .switch button {
+      position: relative;
+      z-index: 1;
+      min-height: 40px;
+      font: 500 13px/1 var(--sans);
+      color: var(--slate);
+      background: none;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .switch button[aria-checked="true"] { color: #fff; font-weight: 700; }
+    .preview-story { border-top: 1px solid var(--rule); padding-top: 14px; }
+    .kicker {
+      font: 600 11px/1.4 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin: 0 0 6px;
+    }
+    .preview-story h3 { font-size: 21px; }
+    .preview-story .so-what { font-size: 15px; margin: 0 0 8px; }
+    .tier {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 200ms ease-out;
+    }
+    .tier > div { overflow: hidden; min-height: 0; }
+    .tier.open { grid-template-rows: 1fr; }
+    .tier h4 {
+      font: 600 10px/1.4 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin: 8px 0 2px;
+    }
+    .tier p { font-size: 14px; margin: 0 0 6px; }
+    .preview-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font: 600 11px/1 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+    .preview-foot a { color: var(--crimson); text-decoration: none; white-space: nowrap; }
+    .preview-foot a:hover { text-decoration: underline; }
+
+    /* Problem */
+    .trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .trio .num {
+      font: italic 500 52px/1 var(--serif);
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+    .trio p { color: var(--slate); margin: 0; }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 40px;
+      border-top: 1px solid var(--ink);
+    }
+    .feature {
+      padding: 28px 28px 32px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .feature:not(:nth-child(3n + 1)) { padding-left: 28px; border-left: 1px solid var(--rule); }
+    .feature p { color: var(--slate); margin: 0; font-size: 16px; }
+
+    /* Today's menu */
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 8px 32px;
+      margin-top: 36px;
+    }
+    .menu-card ol { list-style: none; margin: 0; padding: 0; counter-reset: dish; }
+    .menu-card li {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 8px 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+      counter-increment: dish;
+    }
+    .menu-card li:last-child { border-bottom: 0; }
+    .menu-card li::before {
+      content: counter(dish);
+      font: italic 500 36px/1 var(--serif);
+      color: var(--crimson);
+    }
+    .menu-card h3 { font-size: 22px; margin: 0 0 4px; }
+    .menu-card .so-what { color: var(--slate); margin: 0; font-size: 16px; }
+    .menu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .menu-date { font: 600 12px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
+    .menu-cta { margin-top: 28px; }
+    [hidden] { display: none !important; }
+
+    /* How it's made */
+    .steps {
+      list-style: none;
+      margin: 40px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      counter-reset: step;
+    }
+    .steps li {
+      position: relative;
+      padding-top: 56px;
+      counter-increment: step;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      top: 0; left: 0;
+      width: 40px; height: 40px;
+      display: grid;
+      place-items: center;
+      font: 600 18px/1 var(--serif);
+      color: #fff;
+      background: var(--crimson);
+      border-radius: 50%;
+    }
+    .steps li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 20px; left: 52px; right: -12px;
+      border-top: 1px dashed var(--rule);
+    }
+    .steps p { color: var(--slate); margin: 0; font-size: 16px; }
+    .disclosure {
+      margin: 36px 0 0;
+      padding: 16px 20px;
+      background: var(--surface);
+      border-left: 3px solid var(--crimson);
+      font-size: 15px;
+      color: var(--slate);
+      max-width: 70ch;
+    }
+
+    /* Promises */
+    .promises {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 48px;
+      margin: 40px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .promises li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .promises li::before { content: "✓"; color: var(--crimson); font: 700 20px/1.2 var(--sans); }
+    .promises strong { display: block; font: 600 20px/1.3 var(--serif); letter-spacing: -0.01em; margin-bottom: 2px; }
+    .promises span { color: var(--slate); font-size: 16px; }
+
+    /* Final CTA */
+    .final {
+      background: var(--ink);
+      color: var(--canvas);
+      text-align: center;
+      border-top: 4px solid var(--crimson);
+    }
+    .final h2 { color: #fff; font-size: clamp(34px, 5.5vw, 56px); }
+    .final .lede { color: #C9C6BF; margin: 0 auto 32px; }
+    .final .btn-ghost { border-color: #C9C6BF; color: var(--canvas); }
+    .final .btn-ghost:hover { background: var(--canvas); color: var(--ink); }
+    .final .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    footer {
+      padding: 32px 0 48px;
+      font-size: 14px;
+      color: var(--slate);
+    }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .feature:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+      .feature:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--rule); }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .steps li:nth-child(2)::after { display: none; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      section { padding: 64px 0; }
+      .hero { padding: 40px 0 64px; }
+      .topbar nav a:not(.nav-cta) { display: none; }
+      .trio, .features, .promises, .steps { grid-template-columns: 1fr; }
+      .feature:nth-child(even) { padding-left: 0; border-left: 0; }
+      .feature { padding-right: 0; }
+      .steps li::after { display: none; }
+      .menu-card { padding: 4px 20px; }
+      .menu-card li { grid-template-columns: 36px 1fr; }
+      .preview { padding: 22px 20px 16px; }
+      .preview-head { margin: -22px -20px 16px; padding: 16px 20px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="wordmark" href="#top">AI for Breakfast</a>
+      <nav aria-label="Main">
+        <a href="#menu">What you get</a>
+        <a href="#how">How it's made</a>
+        <a class="nav-cta" href="https://lucydavis.github.io/hackday-digest/">Read today's →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">A 3-minute daily AI briefing</p>
+          <h1 id="hero-title">AI for <em>Breakfast</em></h1>
+          <p class="tagline">Five AI stories that matter, before your coffee goes cold.</p>
+          <p class="lede">Every morning: the five AI developments worth your attention, in plain English, with what to do about each one. Then you're done, and you can get on with your day.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://lucydavis.github.io/hackday-digest/">Read today's edition <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#how">See how it's made</a>
+          </div>
+          <ul class="facts">
+            <li>Free</li>
+            <li>No sign-up</li>
+            <li>No ads</li>
+            <li>Works on your phone</li>
+          </ul>
+        </div>
+
+        <!-- Live product preview: today's first story with a working depth switch -->
+        <div class="preview" id="preview" aria-label="Preview of today's edition" hidden>
+          <div class="preview-head">
+            <p class="preview-title">AI for Breakfast</p>
+            <p class="preview-date" id="preview-date"></p>
+          </div>
+          <div class="switch" id="switch" role="radiogroup" aria-label="Reading depth (try it)">
+            <span class="switch-pill" aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" tabindex="0">30 Secs</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1">2 Mins</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1">Deep Dive</button>
+          </div>
+          <div class="preview-story">
+            <p class="kicker" id="pv-kicker"></p>
+            <h3 id="pv-headline"></h3>
+            <p class="so-what" id="pv-sowhat"></p>
+            <div class="tier" id="pv-2m"><div>
+              <h4>What happened</h4><p id="pv-what"></p>
+              <h4>Why it matters</h4><p id="pv-why"></p>
+            </div></div>
+            <div class="tier" id="pv-deep"><div>
+              <h4>Deep dive</h4><p id="pv-deepdive"></p>
+            </div></div>
+          </div>
+          <div class="preview-foot">
+            <span>Story 1 of 5 · try the switch</span>
+            <a href="https://lucydavis.github.io/hackday-digest/">Read all five →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The problem -->
+    <section aria-labelledby="problem-title">
+      <div class="wrap">
+        <p class="eyebrow">The problem</p>
+        <h2 id="problem-title">Keeping up with AI shouldn't be a second job.</h2>
+        <div class="trio">
+          <div>
+            <div class="num">1</div>
+            <h3>The feed never ends</h3>
+            <p>Dozens of AI headlines land every day. Most don't change anything you do.</p>
+          </div>
+          <div>
+            <div class="num">2</div>
+            <h3>Hype drowns out substance</h3>
+            <p>Funding rounds, bold claims and rebrands shout loudest. The useful news gets buried.</p>
+          </div>
+          <div>
+            <div class="num">3</div>
+            <h3>Summaries become walls of text</h3>
+            <p>Asking a chatbot to "catch you up" gets you a wall of text with no judgement and no next step.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What you get -->
+    <section id="menu" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="eyebrow">What's on the menu</p>
+        <h2 id="features-title">Everything you need. Nothing you don't.</h2>
+        <p class="lede">Built like a good newspaper front page, with one difference: you can actually finish it.</p>
+        <div class="features">
+          <div class="feature">
+            <h3>Five stories. That's it.</h3>
+            <p>Every edition stops at five, chosen because you can act on them or should know about them today.</p>
+          </div>
+          <div class="feature">
+            <h3>A "so what" for every story</h3>
+            <p>One line telling you how to react: try it, budget for it, be careful, or keep an eye on it.</p>
+          </div>
+          <div class="feature">
+            <h3>Read as deep as you like</h3>
+            <p>One switch takes every story from 30 seconds to 2 minutes to a Deep Dive. Or tap one headline to open just that story.</p>
+          </div>
+          <div class="feature">
+            <h3>Plain English, always</h3>
+            <p>No unexplained jargon. Any technical term is explained the first time it appears.</p>
+          </div>
+          <div class="feature">
+            <h3>Hype &amp; fluff, skipped</h3>
+            <p>See the headlines we left out, and why. Big valuations and bold claims don't make the cut.</p>
+          </div>
+          <div class="feature">
+            <h3>A real finish line</h3>
+            <p>Tick off each story as you go. When all five are done, a crimson tick says you're caught up.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today's menu (live) -->
+    <section id="today" aria-labelledby="today-title" hidden>
+      <div class="wrap">
+        <div class="menu-meta">
+          <div>
+            <p class="eyebrow">Today's menu</p>
+            <h2 id="today-title">This morning's five</h2>
+          </div>
+          <span class="menu-date" id="today-date"></span>
+        </div>
+        <div class="menu-card">
+          <ol id="today-list"></ol>
+        </div>
+        <div class="menu-cta">
+          <a class="btn btn-primary" href="https://lucydavis.github.io/hackday-digest/">Read today's edition <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it's made -->
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="eyebrow">How it's made</p>
+        <h2 id="how-title">AI does the reading. A person makes the call.</h2>
+        <p class="lede">Every morning before breakfast, a small automated newsroom gets to work. Nothing goes live until a human editor has checked it.</p>
+        <ol class="steps">
+          <li>
+            <h3>Collect</h3>
+            <p>The last day's headlines are gathered from 11 sources: 4 independent newsrooms and 7 official company blogs.</p>
+          </li>
+          <li>
+            <h3>Read</h3>
+            <p>Claude groups headlines about the same story, shortlists the most promising and reads the articles behind them.</p>
+          </li>
+          <li>
+            <h3>Check</h3>
+            <p>Automatic checks confirm every link works and comes from the day's sources, and flag stories with only one outlet.</p>
+          </li>
+          <li>
+            <h3>Approve</h3>
+            <p>The editor reads the draft, fixes anything that's off and publishes it. Or keeps yesterday's if it isn't good enough.</p>
+          </li>
+        </ol>
+        <p class="disclosure">AI for Breakfast is drafted with Claude, an AI model made by Anthropic, and checked by a human editor before publishing. Because of that link, any story about Anthropic is flagged for the editor to judge independently.</p>
+      </div>
+    </section>
+
+    <!-- Promises -->
+    <section aria-labelledby="promises-title">
+      <div class="wrap">
+        <p class="eyebrow">Why it's great</p>
+        <h2 id="promises-title">Our promises</h2>
+        <ul class="promises">
+          <li><div><strong>Sources you can check</strong><span>Every story links to the original reporting, ideally from more than one outlet.</span></div></li>
+          <li><div><strong>A human in the loop</strong><span>An editor approves every edition. Nothing is published straight from the AI.</span></div></li>
+          <li><div><strong>Signal over noise</strong><span>We'd rather show you five things that matter than twenty that don't.</span></div></li>
+          <li><div><strong>Respect for your time</strong><span>Three minutes, a clear finish line, and no infinite scroll.</span></div></li>
+          <li><div><strong>No sign-up, no ads, no tracking scripts</strong><span>Just open the page and read. Your progress stays in your own browser.</span></div></li>
+          <li><div><strong>Built for every screen</strong><span>Comfortable on a phone at the breakfast table, readable with a keyboard or screen reader.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final" aria-labelledby="final-title">
+      <div class="wrap">
+        <h2 id="final-title">Your next three minutes, sorted.</h2>
+        <p class="lede">Today's five stories are ready. Pour the coffee.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://lucydavis.github.io/hackday-digest/">Read today's edition <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#how">How it's made</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>AI for Breakfast · Made at a hack day · Drafted with Claude, checked by a human.</span>
+      <a href="https://github.com/lucydavis/hackday-digest">See how it's built on GitHub</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    // Pull today's real edition from the live AI for Breakfast site.
+    // If it can't be loaded, the live sections simply stay hidden.
+    const EDITION_URL = "https://lucydavis.github.io/hackday-digest/briefing.json";
+
+    try {
+      const res = await fetch(EDITION_URL, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const edition = await res.json();
+      if (!Array.isArray(edition.stories) || edition.stories.length === 0) throw new Error("no stories");
+
+      const d = new Date(`${edition.date}T00:00:00Z`);
+      const part = opts => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...opts }).format(d);
+      const dateText = [part({ weekday: "long" }), part({ day: "numeric" }), part({ month: "long" }), part({ year: "numeric" })].join(" ");
+
+      // Hero preview: the first story, with a working depth switch.
+      const s = edition.stories[0];
+      const set = (id, text) => { document.getElementById(id).textContent = text; };
+      set("preview-date", dateText);
+      set("pv-kicker", s.kicker);
+      set("pv-headline", s.headline);
+      set("pv-sowhat", s.soWhat);
+      set("pv-what", s.whatHappened);
+      set("pv-why", s.whyItMatters);
+      set("pv-deepdive", s.deepDive);
+      document.getElementById("preview").hidden = false;
+
+      const sw = document.getElementById("switch");
+      const options = [...sw.querySelectorAll("button")];
+      const tiers = [document.getElementById("pv-2m"), document.getElementById("pv-deep")];
+      let index = 0;
+      const setDepth = (i, focus) => {
+        index = Math.max(0, Math.min(2, i));
+        sw.style.setProperty("--i", index);
+        options.forEach((o, j) => {
+          o.setAttribute("aria-checked", String(j === index));
+          o.tabIndex = j === index ? 0 : -1;
+        });
+        tiers[0].classList.toggle("open", index >= 1);
+        tiers[1].classList.toggle("open", index >= 2);
+        if (focus) options[index].focus();
+      };
+      options.forEach((o, j) => o.addEventListener("click", () => setDepth(j)));
+      sw.addEventListener("keydown", e => {
+        const moves = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+        if (!(e.key in moves)) return;
+        e.preventDefault();
+        setDepth(index + moves[e.key], true);
+      });
+
+      // Today's menu: all five headlines and their "so what".
+      set("today-date", dateText);
+      const list = document.getElementById("today-list");
+      for (const story of edition.stories) {
+        const li = document.createElement("li");
+        const body = document.createElement("div");
+        const kicker = document.createElement("p");
+        kicker.className = "kicker";
+        kicker.textContent = story.kicker;
+        const h3 = document.createElement("h3");
+        h3.textContent = story.headline;
+        const soWhat = document.createElement("p");
+        soWhat.className = "so-what";
+        soWhat.textContent = story.soWhat;
+        body.append(kicker, h3, soWhat);
+        li.append(body);
+        list.append(li);
+      }
+      document.getElementById("today").hidden = false;
+    } catch (err) {
+      console.info("Today's edition couldn't be loaded for the preview:", err.message);
+    }
+  </script>
+</body>
+</html>
