@@ -327,6 +327,74 @@
       border-top: 1px dashed var(--rule);
     }
     .steps p { color: var(--slate); margin: 0; font-size: 16px; }
+    /* Under the hood: the technical pipeline */
+    .under-hood {
+      margin-top: 48px;
+      padding: 24px 24px 20px;
+      background: var(--ink);
+      color: var(--canvas);
+      border-radius: 14px;
+    }
+    .hood-title {
+      font: 600 12px/1 var(--sans);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C9C6BF;
+      margin: 0 0 16px;
+    }
+    .pipeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+    }
+    .pipeline li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 10px;
+      border: 1px solid #3A3A3A;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .pipeline li:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translate(50%, -50%);
+      color: #8A8780;
+      font-size: 12px;
+      z-index: 1;
+    }
+    .pipeline .when {
+      font: 600 10px/1.2 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8A8780;
+    }
+    .pipeline strong { font: 600 15px/1.2 var(--serif); color: #fff; }
+    .pipeline span:last-child { color: #C9C6BF; }
+    .pipeline .api { border-color: var(--crimson); background: rgba(227, 18, 11, 0.12); }
+    .pipeline .api .when { color: #FF6B63; }
+    .hood-note {
+      margin: 16px 0 0;
+      font: 400 14px/1.5 var(--sans);
+      color: #C9C6BF;
+    }
+    @media (max-width: 900px) {
+      .pipeline { grid-template-columns: repeat(4, 1fr); }
+      .pipeline li:nth-child(4n)::after { display: none; }
+    }
+    @media (max-width: 640px) {
+      .pipeline { grid-template-columns: 1fr 1fr; }
+      .pipeline li::after { display: none; }
+    }
+
     .disclosure {
       margin: 36px 0 0;
       padding: 16px 20px;
@@ -563,7 +631,7 @@
           </li>
           <li>
             <h3>Read</h3>
-            <p>Claude groups headlines about the same story, shortlists the most promising and reads the articles behind them.</p>
+            <p>Two calls to the Claude API: the first groups headlines about the same story and shortlists the best eight; the second reads the articles behind them and writes the edition.</p>
           </li>
           <li>
             <h3>Check</h3>
@@ -574,6 +642,20 @@
             <p>The editor reads the draft, fixes anything that's off and publishes it. Or keeps yesterday's if it isn't good enough.</p>
           </li>
         </ol>
+        <div class="under-hood" aria-labelledby="hood-title">
+          <p class="hood-title" id="hood-title">Under the hood</p>
+          <ol class="pipeline">
+            <li><span class="when">5:30am</span><strong>GitHub Actions</strong><span>A scheduled job wakes up</span></li>
+            <li><span class="when">Collect</span><strong>11 RSS feeds</strong><span>The last day's headlines</span></li>
+            <li class="api"><span class="when">API call 1</span><strong>Claude API</strong><span>Group &amp; shortlist</span></li>
+            <li><span class="when">Fetch</span><strong>The articles</strong><span>Up to 2 per story</span></li>
+            <li class="api"><span class="when">API call 2</span><strong>Claude API</strong><span>Read &amp; write the edition</span></li>
+            <li><span class="when">Check</span><strong>Automatic checks</strong><span>Links, sources, dates</span></li>
+            <li><span class="when">Approve</span><strong>Pull request</strong><span>The editor merges it</span></li>
+            <li><span class="when">Publish</span><strong>GitHub Pages</strong><span>Live in about a minute</span></li>
+          </ol>
+          <p class="hood-note">Model: Claude Sonnet 5.5, with structured JSON output so every story arrives in the same shape and can only cite the day's collected sources. Cost: about 15 cents of API usage per edition.</p>
+        </div>
         <p class="disclosure">AI for Breakfast is drafted with Claude, an AI model made by Anthropic, and checked by a human editor before publishing. Because of that link, any story about Anthropic is flagged for the editor to judge independently.</p>
       </div>
     </section>
